@@ -165,7 +165,9 @@ export class ProductsService {
     const query = this.productRepository.createQueryBuilder('product');
 
     try {
-      return await query.delete().where({}).execute();
+      // Sin `where` TypeORM elimina todas las filas de forma intencional.
+      // Un `.where({})` vacio lanza TypeORMError en TypeORM >= 0.3.17
+      return await query.delete().execute();
     } catch (error) {
       this.handleDBExceptions(error);
     }
